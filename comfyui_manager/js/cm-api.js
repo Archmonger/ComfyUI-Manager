@@ -2,7 +2,7 @@ import { api } from "../../scripts/api.js";
 import { sleep, show_message, generateUUID, md5, failureReason, refusalReason, handle403Response, setNeedRestart } from "./common.js";
 
 // Enable a disabled nodepack as the Enable button of the Custom Nodes Manager does: find the pack
-// in the node list, put it in the queue, and wait until the queue has finished it.
+// in the node list, put it in the queue, and wait until the queue has reserved it for the restart.
 // Returns { failure }, the reason, when the pack was not enabled, and otherwise { busy }: whether
 // the queue still holds other work.
 async function enableNodePack(target) {
@@ -106,7 +106,7 @@ async function tryInstallCustomNode(event) {
 	if(agreed) {
 		const title = String(target.title);
 
-		show_message({ kind: "progress", title: "Enabling nodepack", text: `Enabling '${title}'. ComfyUI restarts when it is done.` });
+		show_message({ kind: "progress", title: "Enabling nodepack", text: `Scheduling the enable of '${title}'. ComfyUI restarts to carry it out.` });
 
 		const { failure, busy } = await enableNodePack(target).catch((exception) => ({ failure: String(exception) }));
 		if(failure != undefined) {
@@ -116,7 +116,7 @@ async function tryInstallCustomNode(event) {
 
 		// A restart would cut off the work that was queued behind the pack.
 		if(busy) {
-			show_message({ kind: "done", title: "Nodepack enabled", text: `'${title}' was enabled. Other tasks are still running, so ComfyUI did not restart.`, hint: "Restart ComfyUI when they are done." });
+			show_message({ kind: "done", title: "Enable scheduled", text: `The enable of '${title}' is scheduled. Other tasks are still running, so ComfyUI did not restart.`, hint: "Restart ComfyUI when they are done to carry it out." });
 			return false;
 		}
 
