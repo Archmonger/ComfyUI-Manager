@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## [Unreleased]
 
+### Fixed
+
+- Two models that share a name and a reference keep their own download
+  results in the Model Manager of the legacy UI. The list has such models:
+  they differ in the file they download. The page gave both rows one key, and
+  the queue keeps one result per key, so when both were installed together
+  the later result replaced the earlier one. A failed download followed by one
+  that succeeded was not reported, **Refresh Required** showed on the row
+  whose download failed, and the other row still showed **Install**. The key
+  of a row is now made of its name, reference, address, save path and
+  filename. Two rows that are the same in all five are the same download and
+  share one result.
+
 ## [4.7] - 2026-12-19
 
 ### Changed
